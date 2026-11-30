@@ -198,3 +198,5 @@ Project documentation lives in `docs/`:
 ## License
 
 This project is currently marked as private and unlicensed in the service package manifests.
+
+Made with ❤️ by Mithun.
