@@ -5,9 +5,11 @@ import {
   HttpCode,
   HttpStatus,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { SearchUsersDto } from './dto/search-users.dto';
 
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
@@ -35,6 +37,14 @@ export class AuthController {
   @Get('me')
   getMe(@Req() request: Request) {
     return request.user;
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('users/search')
+  searchUsers(@Req() request: Request, @Query() queryDto: SearchUsersDto) {
+    const currentUserId = request.user!.sub;
+
+    return this.authService.searchUsers(queryDto.q, currentUserId);
   }
 
   @Post('refresh')

@@ -95,6 +95,47 @@ export class AuthService {
     }
   }
 
+  async searchUsers(query: string, currentUserId: string) {
+    const users = await this.prisma.user.findMany({
+      where: {
+        id: {
+          not: currentUserId,
+        },
+        OR: [
+          {
+            username: {
+              contains: query,
+              mode: 'insensitive',
+            },
+          },
+          {
+            identities: {
+              some: {
+                provider: 'local',
+                email: {
+                  contains: query,
+                  mode: 'insensitive',
+                },
+              },
+            },
+          },
+        ],
+      },
+      select: {
+        id: true,
+        username: true,
+      },
+      orderBy: {
+        username: 'asc',
+      },
+      take: 10,
+    });
+
+    return {
+      data: users,
+    };
+  }
+
   async login(loginDto: LoginDto) {
     const identifier = loginDto.identifier.toLowerCase();
     const password = loginDto.password;
