@@ -199,4 +199,4 @@ Project documentation lives in `docs/`:
 
 This project is currently marked as private and unlicensed in the service package manifests.
 
-Made with ❤️ by Mithun.
+Made with ❤️ by Mithun
